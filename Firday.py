@@ -12,18 +12,26 @@ st.title("Brucellosis Chronicity Predictor (Random Forest)")
 # Sidebar 输入
 st.sidebar.header("Input Patient Data")  
 
-# 输入特征（注意顺序必须与训练模型一致）
-Ures = st.sidebar.number_input("Urea (Ures):", min_value=10.0, max_value=200.0, value=50.0, step=0.1)
-HDL_C = st.sidebar.number_input("HDL-C:", min_value=20.0, max_value=150.0, value=50.0, step=0.1)
-ALT = st.sidebar.number_input("Alanine Aminotransferase (ALT):", min_value=0.0, max_value=200.0, value=35.0, step=0.1)
-Eosinophil = st.sidebar.number_input("Eosinophil Count:", min_value=0.0, max_value=500.0, value=80.0, step=0.1)
-TG = st.sidebar.number_input("Triglycerides (TG):", min_value=0.0, max_value=1000.0, value=150.0, step=0.1)
-UA = st.sidebar.number_input("Uric Acid (UA):", min_value=1.0, max_value=15.0, value=5.0, step=0.1)
-PA = st.sidebar.number_input("Prothrombin Activity (PA):", min_value=40.0, max_value=150.0, value=100.0, step=0.1)
-GLB = st.sidebar.number_input("Globulin (GLB):", min_value=10.0, max_value=50.0, value=20.0, step=0.1)
+# 输入特征（范围统一设置为 0.01 - 10000）
+BUN = st.sidebar.number_input("Blood Urea Nitrogen (BUN, mmol/L):", 
+                              min_value=0.01, max_value=10000.0, value=5.0, step=0.1)
+HDL_C = st.sidebar.number_input("HDL-C (mmol/L):", 
+                                min_value=0.01, max_value=10000.0, value=1.2, step=0.1)
+ALT = st.sidebar.number_input("Alanine Aminotransferase (ALT, U/L):", 
+                              min_value=0.01, max_value=10000.0, value=30.0, step=0.1)
+Eosinophils = st.sidebar.number_input("Eosinophils (×10⁹/L):", 
+                                      min_value=0.01, max_value=10000.0, value=0.2, step=0.01)
+TG = st.sidebar.number_input("Triglycerides (TG, mmol/L):", 
+                             min_value=0.01, max_value=10000.0, value=1.5, step=0.1)
+UA = st.sidebar.number_input("Uric Acid (UA, µmol/L):", 
+                             min_value=0.01, max_value=10000.0, value=350.0, step=1.0)
+PA = st.sidebar.number_input("Prealbumin (PA, mg/L):", 
+                             min_value=0.01, max_value=10000.0, value=300.0, step=1.0)
+GLB = st.sidebar.number_input("Globulin (GLB, g/L):", 
+                              min_value=0.01, max_value=10000.0, value=30.0, step=0.1)
 
 # 收集特征，顺序要与训练时一致
-feature_values = [Ures, HDL_C, ALT, Eosinophil, TG, UA, PA, GLB]
+feature_values = [BUN, HDL_C, ALT, Eosinophils, TG, UA, PA, GLB]
 features = np.array([feature_values])  # shape (1, n_features)
 
 # 预测按钮
@@ -53,3 +61,5 @@ if st.button("Make Prediction"):
     for i, v in enumerate(sample_prob.values()):
         ax.text(v + 0.01, i, f"{v:.2f}", va='center', fontsize=12, fontweight='bold')
     st.pyplot(fig)
+
+
